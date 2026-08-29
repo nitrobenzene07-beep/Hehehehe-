@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Arjun 🌷</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+body{
+    font-family:"Segoe UI",sans-serif;
+    background:#fff8fa;
+    color:#493b40;
+}
+
+/* ================= BACKGROUND ================= */
+
+body::before{
+    content:"";
+    position:fixed;
+    width:420px;
+    height:420px;
+    background:#ffe0eb;
+    border-radius:50%;
+    filter:blur(80px);
+    top:-160px;
+    left:-130px;
+    opacity:.7;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    width:400px;
+    height:400px;
+    background:#e9ddff;
+    border-radius:50%;
+    filter:blur(90px);
+    bottom:-170px;
+    right:-120px;
+    opacity:.7;
+}
+
+/* ================= SWIPE ================= */
+
+.slider{
+    width:100%;
+    height:100vh;
+
+    display:flex;
+
+    overflow-x:auto;
+    overflow-y:hidden;
+
+    scroll-snap-type:x mandatory;
+    scroll-behavior:smooth;
+
+    scrollbar-width:none;
+}
+
+.slider::-webkit-scrollbar{
+    display:none;
+}
+
+.page{
+    min-width:100vw;
+    height:100vh;
+
+    scroll-snap-align:start;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    position:relative;
+    overflow:hidden;
+
+    padding:25px;
+}
+
+/* ================= CARD ================= */
+
+.card{
+    width:min(560px,92%);
+
+    padding:45px 28px;
+
+    text-align:center;
+
+    background:rgba(255,255,255,.78);
+    backdrop-filter:blur(18px);
+
+    border-radius:34px;
+
+    box-shadow:
+        0 20px 70px rgba(90,60,80,.12);
+
+    border:1px solid rgba(255,255,255,.9);
+
+    position:relative;
+    z-index:5;
+
+    animation:cardIn .8s ease;
+}
+
+@keyframes cardIn{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* ================= TEXT ================= */
+
+.flower{
+    font-size:55px;
+    margin-bottom:20px;
+
+    animation:bloom 3s ease-in-out infinite alternate;
+}
+
+@keyframes bloom{
+
+    from{
+        transform:scale(.96) rotate(-2deg);
+    }
+
+    to{
+        transform:scale(1.05) rotate(2deg);
+    }
+
+}
+
+h1,h2{
+
+    font-family:cursive;
+    font-weight:500;
+    color:#bd5979;
+
+}
+
+h1{
+    font-size:43px;
+    margin-bottom:18px;
+}
+
+h2{
+    font-size:34px;
+    margin-bottom:18px;
+}
+
+p{
+    font-size:17px;
+    line-height:1.9;
+}
+
+.soft{
+    color:#806d75;
+}
+
+.highlight{
+    color:#bd5979;
+}
+
+/* ================= BUTTONS ================= */
+
+.buttons{
+
+    margin-top:28px;
+
+    display:flex;
+    justify-content:center;
+    gap:14px;
+
+}
+
+button{
+
+    border:none;
+
+    padding:13px 30px;
+
+    border-radius:40px;
+
+    font-family:inherit;
+    font-size:16px;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+button:hover{
+
+    transform:translateY(-3px);
+
+}
+
+.yes{
+
+    background:#c86183;
+    color:white;
+
+    box-shadow:
+        0 8px 22px rgba(200,97,131,.2);
+
+}
+
+.no{
+
+    background:#f1e2e8;
+    color:#705762;
+
+}
+
+/* ================= OPTIONS ================= */
+
+.options{
+    margin-top:25px;
+}
+
+.option{
+
+    display:block;
+
+    width:min(360px,92%);
+
+    margin:12px auto;
+
+    background:white;
+
+    color:#645059;
+
+    border:1px solid #efd5df;
+
+}
+
+.option:hover{
+
+    background:#fff0f5;
+
+}
+
+/* ================= HINT ================= */
+
+.hint{
+
+    margin-top:18px;
+
+    min-height:20px;
+
+    font-size:13px;
+
+    color:#a08791;
+
+}
+
+/* ================= SWIPE HINT ================= */
+
+.swipe{
+
+    margin-top:35px;
+
+    font-size:12px;
+
+    letter-spacing:1.5px;
+
+    color:#a08791;
+
+    animation:swipe 1.8s infinite;
+
+}
+
+@keyframes swipe{
+
+    50%{
+        transform:translateX(8px);
+    }
+
+}
+
+/* ================= FLOATING FLOWERS ================= */
+
+.flower-float{
+
+    position:absolute;
+
+    font-size:25px;
+
+    opacity:.5;
+
+    animation:float 7s ease-in-out infinite;
+
+}
+
+.a{
+    left:8%;
+    top:16%;
+}
+
+.b{
+    right:8%;
+    top:20%;
+    animation-delay:2s;
+}
+
+.c{
+    left:12%;
+    bottom:15%;
+    animation-delay:1s;
+}
+
+.d{
+    right:13%;
+    bottom:13%;
+    animation-delay:3s;
+}
+
+@keyframes float{
+
+    0%,100%{
+        transform:translateY(0) rotate(0);
+    }
+
+    50%{
+        transform:translateY(-20px) rotate(8deg);
+    }
+
+}
+
+/* ================= PETALS ================= */
+
+.petal{
+
+    position:absolute;
+
+    top:-30px;
+
+    font-size:16px;
+
+    opacity:.4;
+
+    animation:fall linear infinite;
+
+}
+
+.p1{
+    left:12%;
+    animation-duration:9s;
+}
+
+.p2{
+    left:33%;
+    animation-duration:11s;
+    animation-delay:2s;
+}
+
+.p3{
+    left:56%;
+    animation-duration:10s;
+}
+
+.p4{
+    left:80%;
+    animation-duration:12s;
+    animation-delay:3s;
+}
+
+@keyframes fall{
+
+    from{
+        transform:translateY(-30px) rotate(0);
+    }
+
+    to{
+        transform:translateY(110vh) rotate(250deg);
+    }
+
+}
+
+/* ================= FINAL ================= */
+
+.final-flower{
+
+    font-size:65px;
+
+    animation:bloom 2.5s infinite alternate;
+
+}
+
+.shayari{
+
+    margin-top:25px;
+
+    font-family:Georgia,serif;
+
+    font-style:italic;
+
+    color:#70545e;
+
+    line-height:2 !important;
+
+}
+
+.love{
+
+    margin-top:25px;
+
+    color:#bd5979;
+
+    font-size:20px;
+
+}
+
+.signature{
+
+    margin-top:30px;
+
+    font-family:cursive;
+
+    font-size:33px;
+
+    color:#6d4052;
+
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:600px){
+
+    .card{
+        padding:38px 20px;
+    }
+
+    h1{
+        font-size:37px;
+    }
+
+    h2{
+        font-size:30px;
+    }
+
+    p{
+        font-size:16px;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="slider">
+
+
+<!-- ==================================================
+                    PAGE 1
+================================================== -->
+
+<section class="page">
+
+    <div class="flower-float a">🌸</div>
+    <div class="flower-float b">🌷</div>
+    <div class="flower-float c">🌼</div>
+    <div class="flower-float d">🌺</div>
+
+    <div class="petal p1">🌸</div>
+    <div class="petal p2">🌷</div>
+    <div class="petal p3">🌸</div>
+    <div class="petal p4">🌷</div>
+
+    <div class="card">
+
+        <div class="flower">🌷</div>
+
+        <h1>Arjun, ek sawaal hai...</h1>
+
+        <p class="soft">
+            Pehle iska jawab dijiye.
+            <br>
+            <b>Aap theek hain?</b>
+        </p>
+
+        <div class="buttons">
+
+            <button
+                class="yes"
+                onclick="next(1)">
+                Haan
+            </button>
+
+            <button
+                class="no"
+                onclick="nope(1)">
+                Nahi
+            </button>
+
+        </div>
+
+        <div
+            class="hint"
+            id="hint1">
+        </div>
+
+        <div class="swipe">
+            swipe →
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==================================================
+                    PAGE 2
+================================================== -->
+
+<section class="page">
+
+    <div class="flower-float a">🌸</div>
+    <div class="flower-float b">🌼</div>
+    <div class="flower-float c">🌷</div>
+
+    <div class="petal p1">🌸</div>
+    <div class="petal p3">🌷</div>
+
+    <div class="card">
+
+        <div class="flower">🌸</div>
+
+        <h2>Achha, phir ek aur.</h2>
+
+        <p>
+            Kya aap mere saath kabhi
+            ek <span class="highlight">special sa din</span>
+            spend karna pasand karenge?
+        </p>
+
+        <div class="buttons">
+
+            <button
+                class="yes"
+                onclick="next(2)">
+                Haan
+            </button>
+
+            <button
+                class="no"
+                onclick="nope(2)">
+                Nahi
+            </button>
+
+        </div>
+
+        <div
+            class="hint"
+            id="hint2">
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==================================================
+                    PAGE 3
+================================================== -->
+
+<section class="page">
+
+    <div class="flower-float a">🌷</div>
+    <div class="flower-float b">🌸</div>
+    <div class="flower-float c">🌺</div>
+
+    <div class="petal p2">🌸</div>
+    <div class="petal p4">🌷</div>
+
+    <div class="card">
+
+        <div class="flower">🌼</div>
+
+        <h2>Aap kya choose karenge?</h2>
+
+        <p>
+            Agar woh din aaya,
+            toh aapko kya zyada pasand aayega?
+        </p>
+
+        <div class="options">
+
+            <button
+                class="option"
+                onclick="next(3)">
+                Shaanti se baithkar baatein
+            </button>
+
+            <button
+                class="option"
+                onclick="next(3)">
+                Kahin ghoomne jaana
+            </button>
+
+            <button
+                class="option"
+                onclick="next(3)">
+                Koi simple sa plan
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==================================================
+                    PAGE 4
+================================================== -->
+
+<section class="page">
+
+    <div class="flower-float a">🌺</div>
+    <div class="flower-float b">🌸</div>
+    <div class="flower-float c">🌷</div>
+
+    <div class="petal p1">🌸</div>
+    <div class="petal p3">🌷</div>
+
+    <div class="card">
+
+        <div class="flower">🌷</div>
+
+        <h2>Ab thoda difficult sawaal.</h2>
+
+        <p>
+            Agar milne ka plan thoda late ho,
+            toh aap kitna wait karenge?
+        </p>
+
+        <div class="options">
+
+            <button
+                class="option"
+                onclick="finish('Jab mauka mile')">
+                Jab mauka mile
+            </button>
+
+            <button
+                class="option"
+                onclick="finish('1 saal')">
+                1 saal
+            </button>
+
+            <button
+                class="option"
+                onclick="finish('50 saal')">
+                50 saal
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==================================================
+                    FINAL PAGE
+================================================== -->
+
+<section class="page">
+
+    <div class="flower-float a">🌸</div>
+    <div class="flower-float b">🌷</div>
+    <div class="flower-float c">🌼</div>
+    <div class="flower-float d">🌺</div>
+
+    <div class="petal p1">🌸</div>
+    <div class="petal p2">🌷</div>
+    <div class="petal p3">🌸</div>
+    <div class="petal p4">🌺</div>
+
+    <div class="card">
+
+        <div class="final-flower">💐</div>
+
+        <h2>Bas ek baat kehni thi.</h2>
+
+        <p>
+            Main Assam se hoon,
+            aur aap Kashmir se.
+        </p>
+
+        <p style="margin-top:15px;">
+            Dooriyan hain,
+            lekin kuch log phir bhi
+            bahut apne se lagte hain.
+        </p>
+
+        <p class="shayari">
+
+            "Faasle apni jagah hain,<br>
+            par yaadein apni jagah.<br>
+            Kuch log door hokar bhi,<br>
+            dil ke paas rehte hain."
+
+        </p>
+
+        <div class="love">
+            I love you. ❤️
+        </div>
+
+        <div class="signature">
+            — Neema
+        </div>
+
+    </div>
+
+</section>
+
+</div>
+
+
+<script>
+
+/* ================= NAVIGATION ================= */
+
+function next(index){
+
+    const pages =
+        document.querySelectorAll(".page");
+
+    pages[index].scrollIntoView({
+        behavior:"smooth",
+        inline:"start"
+    });
+
+}
+
+
+/* ================= NO BUTTON ================= */
+
+function nope(number){
+
+    if(number === 1){
+
+        document.getElementById("hint1").innerHTML =
+        "Ek baar aur soch lijiye. 🌸";
+
+    }
+
+    if(number === 2){
+
+        document.getElementById("hint2").innerHTML =
+        "Thoda sa reconsider kar lijiye. 🌷";
+
+    }
+
+}
+
+
+/* ================= FINAL CHOICE ================= */
+
+function finish(choice){
+
+    if(choice === "50 saal"){
+
+        alert(
+            "50 saal? Itna patience bhi nahi chahiye. 🌸"
+        );
+
+    }
+
+    next(4);
+
+}
+
+</script>
+
+</body>
+  </html>
